@@ -21,15 +21,21 @@ jobs:
         run: |
           set -o pipefail
           python3 -I tools/discover.py --write | tee "$RUNNER_TEMP/discover.log"
+          # build.sh always refreshes a timestamp, so only a changed list counts as new.
+          if git diff --quiet -- lists/youtube.txt; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Rebuild master blocklist
-        if: steps.discover.outcome == 'success'
+        if: steps.discover.outputs.changed == 'true'
         run: |
           # build.sh asks for a choice; 1 = build with the ignore list applied.
           echo 1 | ./build.sh
 
       - name: Open pull request for review
-        if: steps.discover.outcome == 'success'
+        if: steps.discover.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: auto/youtube-discovery

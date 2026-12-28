@@ -18,7 +18,13 @@ A weekly GitHub Action (`.github/workflows/discover.yml`) runs `tools/discover.p
 checks certificate transparency logs (crt.sh) for YouTube hostnames missing from
 `lists/youtube.txt`. If it finds any, it rebuilds `master-blocklist.txt` and opens a pull
 request titled "Discovered YouTube domains". Review the PR before merging: a discovered name
-is not guaranteed to belong to YouTube.
+is not guaranteed to belong to YouTube. If nothing new is found, no pull request is opened.
+
+To reject a name for good, add it to `tools/youtube-rejected.txt` with a short reason and
+remove it from `lists/youtube.txt`. It will not be suggested again.
+
+Hosts covered by a wildcard certificate, such as `www.youtube.com`, do not show up in these
+logs, so they have to be added by hand.
 
 To check locally without changing anything:
 ```
