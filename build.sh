@@ -148,6 +148,7 @@ declare -A PLATFORM_LABELS=(
   [medium]="Medium"
   [whatsapp]="WhatsApp (Meta Platforms)"
   [telegram]="Telegram"
+  [nsfw]="NSFW"
 )
 for name in "${ALL_NAMES[@]}"; do
   [[ "$SKIP_IGNORE" == false ]] && is_ignored "$name" && continue
@@ -161,7 +162,7 @@ PLATFORM_DESC=$(IFS=', '; echo "${ACTIVE_LABELS[*]}")
 # ── Write header ──────────────────────────────────────────────────────────────
 cat > "$OUTPUT" << EOF
 # Title: Social Media Master Blocklist
-# Description: Domains owned and operated by: ${PLATFORM_DESC}
+# Description: Domains for: ${PLATFORM_DESC}
 # Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
 # License: GNU GPLv3
 # Last modified: ${DATE}
@@ -169,7 +170,7 @@ cat > "$OUTPUT" << EOF
 # Entries: ${TOTAL}
 # URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/master-blocklist.txt
 #
-# This list contains domain names owned and operated by:
+# This list contains domain names for:
 EOF
 for label in "${ACTIVE_LABELS[@]}"; do
   echo "# - ${label}" >> "$OUTPUT"
