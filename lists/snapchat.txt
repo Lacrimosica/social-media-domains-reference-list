@@ -1,11 +1,11 @@
 # Title: Snapchat Domains
 # Description: Domains owned and operated by Snapchat (Snap Inc.)
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
 # Last modified: 2026-06-16 12:58:44 UTC
 # Format: hosts
 # Entries: 11
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/lists/snapchat.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/snapchat.txt
 #
 0.0.0.0 snapchat.com
 0.0.0.0 snap.com
