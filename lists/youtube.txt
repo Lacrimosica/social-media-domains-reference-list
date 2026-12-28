@@ -2,9 +2,9 @@
 # Description: Domains owned and operated by YouTube (Google/Alphabet)
 # Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
-# Last modified: 2026-12-28 19:58:23 UTC
+# Last modified: 2026-12-28 20:32:46 UTC
 # Format: hosts
-# Entries: 451
+# Entries: 466
 # URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/youtube.txt
 #
 
@@ -461,3 +461,20 @@ rr4---sn-hpa7kn7d.googlevideo.com
 0.0.0.0 youtubetv.com
 0.0.0.0 yt.be
 0.0.0.0 yt3.googleusercontent.com
+
+# Discovered via crt.sh on 2026-12-28
+0.0.0.0 about.youtube
+0.0.0.0 artists.youtube
+0.0.0.0 brand.youtube
+0.0.0.0 countdowns.youtube
+0.0.0.0 edu.youtube
+0.0.0.0 i2.ytimg.com
+0.0.0.0 i3.ytimg.com
+0.0.0.0 labs.youtube
+0.0.0.0 primetime.youtube
+0.0.0.0 www.artists.youtube
+0.0.0.0 www.blog.youtube
+0.0.0.0 www.brand.youtube
+0.0.0.0 www.lifeinaday.youtube
+0.0.0.0 www.nflst.youtube
+0.0.0.0 www.songwriters.youtube
