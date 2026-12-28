@@ -1,0 +1,51 @@
+name: Rebuild master blocklist
+
+# master-blocklist.txt is generated. Rebuilding it here, after a merge, keeps it
+# out of pull requests, where two open at once would always conflict on it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lists/**"
+      - build.sh
+      - .buildignore
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Rebuild and commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Start over from the latest main if someone pushes while this runs.
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            # build.sh asks for a choice; 1 = build with the ignore list applied.
+            echo 1 | ./build.sh
+            # The timestamp changes on every build, so it does not count.
+            if git diff --quiet -I '^# Last modified:' -- master-blocklist.txt; then
+              echo "master-blocklist.txt is already up to date."
+              exit 0
+            fi
+            git add master-blocklist.txt
+            git commit -m "chore: rebuild master-blocklist.txt"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          echo "Could not push to main after 3 attempts." >&2
+          exit 1

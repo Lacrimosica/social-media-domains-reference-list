@@ -28,11 +28,13 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Rebuild master blocklist
+      - name: Refresh the list's timestamp
         if: steps.discover.outputs.changed == 'true'
         run: |
           # build.sh asks for a choice; 1 = build with the ignore list applied.
           echo 1 | ./build.sh
+          # build.yml rebuilds the master file on main after the merge.
+          git checkout -- master-blocklist.txt
 
       - name: Open pull request for review
         if: steps.discover.outputs.changed == 'true'
@@ -42,8 +44,6 @@ jobs:
           commit-message: "Add newly discovered YouTube domains"
           title: "Discovered YouTube domains"
           body-path: ${{ runner.temp }}/discover.log
-          add-paths: |
-            lists/youtube.txt
-            master-blocklist.txt
+          add-paths: lists/youtube.txt
           labels: automated
           delete-branch: true
