@@ -1,11 +1,11 @@
 # Title: Mastodon Domains
 # Description: Domains used by Mastodon and major Mastodon instances
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
 # Last modified: 2026-06-16 12:58:44 UTC
 # Format: hosts
 # Entries: 4
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/lists/mastodon.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/mastodon.txt
 #
 0.0.0.0 mastodon.social
 0.0.0.0 joinmastodon.org
