@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Find new YouTube hostnames
         id: discover
@@ -38,7 +38,7 @@ jobs:
 
       - name: Open pull request for review
         if: steps.discover.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: auto/youtube-discovery
           commit-message: "Add newly discovered YouTube domains"
