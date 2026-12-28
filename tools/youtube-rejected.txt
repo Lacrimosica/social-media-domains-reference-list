@@ -1,0 +1,11 @@
+# Names tools/discover.py must never suggest for lists/youtube.txt.
+# One name per line, with the reason after "#".
+# "*.example.com" rejects every subdomain of example.com, but not example.com itself.
+
+acccounts.youtube.com             # typo of accounts.youtube.com, was in the list
+corp.youtubekids.com              # Google internal, not used by viewers
+*.corp.youtubekids.com            # Google internal, not used by viewers
+dev.devicecertification.youtube   # test environment
+staging.devicecertification.youtube  # test environment
+sandbox.youtube.com               # test environment
+uploads.stage.gdata.youtube.com   # test environment
