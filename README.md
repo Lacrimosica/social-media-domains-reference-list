@@ -1,11 +1,11 @@
-# Social Media Domains Reference List
+# DNS Blocklists
 
 A hosts-style domain blocklist for common social media and messaging platforms.
 
 Use this list with Pi-hole or other network-level DNS filtering tools to help block major social media traffic.
 
 ## Raw list URL
-https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/master-blocklist.txt
+https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/master-blocklist.txt
 
 ## Usage
 1. Open Pi-hole Admin and go to Group Management > Adlists.
