@@ -1,11 +1,11 @@
 # Title: LinkedIn Domains
 # Description: Domains owned and operated by LinkedIn (Microsoft)
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
 # Last modified: 2026-06-16 12:58:44 UTC
 # Format: hosts
 # Entries: 5
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/lists/linkedin.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/linkedin.txt
 #
 0.0.0.0 linkedin.com
 0.0.0.0 lnkd.in

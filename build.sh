@@ -163,12 +163,12 @@ PLATFORM_DESC=$(IFS=', '; echo "${ACTIVE_LABELS[*]}")
 cat > "$OUTPUT" << EOF
 # Title: Social Media Master Blocklist
 # Description: Domains for: ${PLATFORM_DESC}
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
 # Last modified: ${DATE}
 # Format: hosts
 # Entries: ${TOTAL}
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/master-blocklist.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/master-blocklist.txt
 #
 # This list contains domain names for:
 EOF

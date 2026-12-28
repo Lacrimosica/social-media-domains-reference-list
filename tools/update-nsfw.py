@@ -50,12 +50,12 @@ def main():
     header = f"""\
 # Title: NSFW Domains
 # Description: Not safe for work (NSFW) websites
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
 # Last modified: {now}
 # Format: hosts
 # Entries: {len(hosts)}
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/lists/nsfw.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/nsfw.txt
 # Source: https://github.com/hagezi/dns-blocklists (GPLv3), converted by tools/update-nsfw.py
 #
 """

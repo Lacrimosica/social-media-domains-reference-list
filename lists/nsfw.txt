@@ -1,11 +1,11 @@
 # Title: NSFW Domains
 # Description: Not safe for work (NSFW) websites
-# Homepage: https://github.com/Lacrimosica/social-media-domains-reference-list
+# Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
-# Last modified: 2026-12-28 19:54:54 UTC
+# Last modified: 2026-12-28 19:57:23 UTC
 # Format: hosts
 # Entries: 627216
-# URL: https://raw.githubusercontent.com/Lacrimosica/social-media-domains-reference-list/main/lists/nsfw.txt
+# URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/nsfw.txt
 # Source: https://github.com/hagezi/dns-blocklists (GPLv3), converted by tools/update-nsfw.py
 #
 0.0.0.0 0-pussy.vip
