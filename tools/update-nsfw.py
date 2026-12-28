@@ -6,7 +6,7 @@ entries match exact names only, so "www." is added for each main domain, and
 hostnames from tools/nsfw-extra.txt are merged in.
 
 Usage:
-  python3 tools/update-nsfw.py    then run ./build.sh
+  python3 tools/update-nsfw.py
 """
 import re
 import sys

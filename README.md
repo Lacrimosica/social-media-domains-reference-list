@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/master-blockli
 ## Automatic updates
 A weekly GitHub Action (`.github/workflows/discover.yml`) runs `tools/discover.py`, which
 checks certificate transparency logs (crt.sh) for YouTube hostnames missing from
-`lists/youtube.txt`. If it finds any, it rebuilds `master-blocklist.txt` and opens a pull
+`lists/youtube.txt`. If it finds any, it opens a pull
 request titled "Discovered YouTube domains". Review the PR before merging: a discovered name
 is not guaranteed to belong to YouTube. If nothing new is found, no pull request is opened.
 
@@ -31,13 +31,18 @@ To check locally without changing anything:
 python3 tools/discover.py
 ```
 
+## Changing a list
+Edit the files in `lists/` and leave `master-blocklist.txt` out of your pull request. After a
+merge to main, a GitHub Action (`.github/workflows/build.yml`) rebuilds it and commits the result.
+Run `./build.sh` only if you want to preview the result locally.
+
 ## License
 This repository is published under the GNU General Public License v3.0.
 See `LICENSE` for the full license text.
 
 ## Notes
 - The list focuses on social media and messaging domains, with a separate NSFW section (`lists/nsfw.txt`).
-- To leave a section out, add its name (for example `nsfw`) to `.buildignore` and run `./build.sh`.
-- The NSFW section is converted from [hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) (GPLv3). To refresh it, run `python3 tools/update-nsfw.py`, then `./build.sh`.
+- To leave a section out, add its name (for example `nsfw`) to `.buildignore`.
+- The NSFW section is converted from [hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) (GPLv3). To refresh it, run `python3 tools/update-nsfw.py`.
 - Entries are provided in hosts file format for DNS-level blocking.
 - The list can be used in Pi-hole or similar DNS filtering solutions.
