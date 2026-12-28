@@ -2,7 +2,7 @@
 # Description: Domains owned and operated by Reddit
 # Homepage: https://github.com/Lacrimosica/dns-blocklists
 # License: GNU GPLv3
-# Last modified: 2026-06-16 12:58:44 UTC
+# Last modified: 2026-12-28 19:58:23 UTC
 # Format: hosts
 # Entries: 9
 # URL: https://raw.githubusercontent.com/Lacrimosica/dns-blocklists/main/lists/reddit.txt
